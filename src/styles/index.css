@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --navy-900: 247 249 252;
+    --navy-800: 255 255 255;
+    --navy-700: 233 238 245;
+    --navy-600: 209 219 230;
+
+    --sand-50: 15 42 68;
+    --sand-100: 30 58 88;
+
+    --brand-400: 14 116 165;
+    --brand-500: 31 168 224;
+    --brand-600: 12 90 130;
+
+    --line: 15 42 68;
+
+    color-scheme: light;
+  }
+
+  .dark {
+    --navy-900: 13 27 42;
+    --navy-800: 19 36 58;
+    --navy-700: 27 50 82;
+    --navy-600: 36 74 115;
+
+    --sand-50: 253 246 236;
+    --sand-100: 247 233 207;
+
+    --brand-400: 96 200 240;
+    --brand-500: 31 168 224;
+    --brand-600: 14 116 165;
+
+    --line: 255 255 255;
+
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-navy-900 text-sand-50 font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-brand-500 text-white hover:bg-brand-600;
+  }
+  .btn-ghost {
+    @apply btn text-sand-50 hover:bg-navy-700;
+  }
+  .card {
+    @apply rounded-xl bg-navy-800 border border-line/10 p-5;
+  }
+  .pill {
+    @apply inline-flex items-center rounded-full bg-brand-500/15 text-brand-500 dark:text-brand-400 px-2.5 py-0.5 text-xs font-medium;
+  }
+}
